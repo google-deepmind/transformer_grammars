@@ -205,9 +205,13 @@ class SentencePieceVocab:
         eos = idx
       elif token == "<unk>":
         unk = idx
-      elif re.fullmatch(r"\([A-Z]+", token):
+      elif re.fullmatch(r"\([^\s▁]+", token):
+        # Non-terminals are added to the vocabulary as raw user_defined_symbols,
+        # so they are never prefixed with the whitespace marker.  Their labels
+        # can be annotated (e.g. NP-SBJ, WHNP-1), hence the broad character
+        # class: only whitespace or the whitespace marker is excluded.
         opening_nts.append(idx)
-      elif re.fullmatch(r"[A-Z]+\)", token):
+      elif re.fullmatch(r"[^\s▁]+\)", token):
         closing_nts.append(idx)
       else:
         # Terminal, or whitespace.
